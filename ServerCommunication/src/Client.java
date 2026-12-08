@@ -1,0 +1,26 @@
+
+import java.net.*;
+import java.io.*;
+
+public class Client {
+    public static void main(String[] args) {
+        try {
+            Socket socket = new Socket("localhost", 5000);
+
+            BufferedReader input = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+
+            PrintWriter output = new PrintWriter(socket.getOutputStream(), true);
+
+            output.println("Hello Server!");
+
+            String response = input.readLine();
+
+            System.out.println("Server says: " + response);
+
+            socket.close();
+
+        } catch (Exception e) {
+            e.printStackTrace(); 
+        }
+    }
+}
